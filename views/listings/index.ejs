@@ -1,0 +1,31 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+   
+    <h3>Find your stay</h3>
+    <!-- <form action="/listings/new" method ="Get">
+        <button>Create New Listing</button>
+    </form> -->
+ <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 g-4 mt-2">
+  <% for (let listing of allListings) { %>
+    <div class="col">
+      <div class="destination-card">
+        <img src="<%= listing.image %>" alt="listing_image" class="destination-img">
+        <div class="destination-overlay">
+          <h5 class="destination-title"><%= listing.title %>,</h5>
+          <p class="destination-subtitle">₹<%= listing.price.toLocaleString() %>/night</p>
+          <a href="/listings/<%= listing._id %>" class="destination-btn">
+            <span>Explore</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" 
+              viewBox="0 0 16 16">
+              <path d="M15.854 0.146a.5.5 0 0 1 0 .708L5.707 11h4.586a.5.5 0 0 1 0 1H4.5A.5.5 0 0 1 4 11.5V5.707a.5.5 0 0 1 1 0v4.586L15.146.146a.5.5 0 0 1 .708 0z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+   </div>
+   
+</body>

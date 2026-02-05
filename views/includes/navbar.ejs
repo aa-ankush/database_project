@@ -1,0 +1,57 @@
+<!-- <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/listings">All Listings</a>
+        <a class="nav-link" href="/listings/new">Add new Listing</a>
+        
+      </div>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="navbar navbar-expand-md sticky-top bnb-nav mb-3">
+  <div class="container">
+    <a class="navbar-brand brand-mark d-flex align-items-center" href="/">
+      <i class="fa-solid fa-plane-departure me-2"></i>
+      <span>Traviso</span>
+    </a>
+
+    <button class="navbar-toggler shadow-none border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navBar"
+            aria-controls="navBar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navBar">
+      <ul class="navbar-nav ms-3 gap-2">
+        <li class="nav-item">
+          <a class="nav-link nav-pill" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-pill" href="/listings">All Listings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-pill" href="/listings/new">
+            Add new Listing
+          </a>
+        </li>
+      </ul>
+
+      <div class="navbar-nav ms-auto gap-2">
+        <!-- Optional right-side actions -->
+        <% if(!currUser) { %>
+        <a class="nav-link nav-pill nav-item" href="/login">Login</a>
+        <a class="nav-link nav-pill nav-item" href="/signup">Sign up</a>
+        <% } %> <% if(currUser) { %>  
+        <a class="nav-link nav-pill nav-item" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

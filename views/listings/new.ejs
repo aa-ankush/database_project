@@ -1,0 +1,58 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+
+    
+    <div class="row">
+    <div class="col-8 offset-2">
+        <br>
+        <h3>Create a New Listing</h3>
+    <form action="/listings" method="post" novalidate class="needs-validation"> <!-- it denied the default style of web browser -->
+        <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+        <input type="text" name="listing[title]" placeholder="enter title"class="form-control" id="title" required >
+         <div class="valid-feedback">Title looks good!</div>
+        </div>
+       
+      
+     <div class="mb-3">
+         <label for="description" class="form-label">Description</label>
+         <textarea name="listing[description]" id="description" placeholder="enter description" class="form-control" required ></textarea>
+          <div class="invalid-feedback">Please enter a short description</div>
+     </div>
+
+     <div class="mb-3">
+          <label for="img" class="form-label">Image Link</label>
+         <input type="text" name="listing[image]" placeholder="enter image url/Link" class="form-control" >
+     </div>
+     
+     <div class="row">
+         <div class="mb-3 col-md-4">
+        <label for="price" class="form-label">Price</label>
+        <input  name="listing[price]" placeholder="1900" class="form-control" required>
+        <div class="invalid-feedback">Please enter a valid price</div>
+       </div>
+        
+        <div class="mb-3 col-md-8">
+             <label for="country" class="form-label">Country Name</label>
+             <input type="text" name="listing[country]" placeholder="India" class="form-control" id="country" required>
+              <div class="invalid-feedback">Country should be valid</div>
+        </div>
+     </div>
+       
+      
+        
+        <div class="mb-3">
+           <label for="location" class="form-label">Location</label>
+           <input type="text" name="listing[location]" placeholder="jaipur,Rajasthan" class="form-control" id="location" required>
+            <div class="invalid-feedback">Location should be valid</div>
+        </div>
+       
+        
+
+        <button class="btn btn-dark">Add</button>
+        <br><br>
+    </form>
+    </div>
+    </div>
+</body>
+
