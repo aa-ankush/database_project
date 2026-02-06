@@ -96,22 +96,9 @@ app.use((req,res,next) => {
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
+app.use("/",listingRouter)
 
 
-// app.get("/testListing",async (req, res) => {
-//   let sampleListing = new Listing({
-//     title:"my New Villa",
-//     description:"By the beach",
-//     price:1200,
-//     location:"calangute, Goa",
-//     country:"india",
-//   });
-
-//   await sampleListing.save();
-//   console.log("sample was saved");
-//   res.send("succesfull testing");
-
-// });
 
 
 // app.all("*", (req, res,next) => {
