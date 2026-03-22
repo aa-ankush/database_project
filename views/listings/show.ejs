@@ -1,63 +1,76 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row mt-3 mb-4">
-    <div class="col-8 offset-3 ">
-      <h3><%= listing.title %> :</h3>
-    </div>    
+<% const destination = listing.destination || listing.location || listing.country || "Featured Stay"; %>
+<% const country = listing.country || "Unknown Country"; %>
+<% const location = listing.location || "Unknown Location"; %>
+<article class="feature-layout">
+  <section class="feature-story">
+    <p class="section-label"><%= destination %> • <%= country %></p>
+    <h1 class="feature-title"><%= listing.title %></h1>
+    <p class="feature-meta"><%= location %> • ₹<%= listing.price.toLocaleString() %>/night</p>
 
+    <img src="<%= listing.image %>" class="feature-image" alt="listing_image">
 
-    <div class="card col-6 offset-3 show-card listing-card " >
-        <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing_image">
-        <div class="card-body">
-            <p class="card-text">
-                 <%= listing.description %> <br>
-                 &#8377;<%= listing.price.toLocaleString() %> <br>
-                 <%= listing.location %> <br>
-                 <%= listing.country %>
-            </p>
-        </div>
+    <div class="feature-body">
+      <p><%= listing.description %></p>
     </div>
-    <br>
-    <div class="btns">
-        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3">Edit</a>
-        <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
-          <button class="btn btn-dark drk  offset-4">Delete</button>
-        </form>
-    </div>
-    
-    <div class="col-8 offset-3 ">
-        <hr>
-      <h4>Leave a Review</h4>
-      <form action="/listings/<%= listing.id %>/reviews" method="post" novalidate class="needs-validation">
-        <div class="mb-3 mt-3" >
-            <label for="rating" class="form-label">Rating</label> 
-            <input type="range" min="1" max="5" id="rating" name="review[rating]"  class="form-range">
-        </div>
-        <div class="mb-3 mt-3" >
-            <label for="comment" class="form-label">Comments</label>
-            <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
-            <div class="invalid-feedback">please add some comment for review </div>
-        </div>
 
-        <button class="btn btn-outline-dark">Submit</button>
+    <div class="feature-actions">
+      <a href="/listings/<%= listing._id %>/edit" class="site-btn">Edit Feature</a>
+      <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+        <button class="site-btn site-btn-secondary">Delete</button>
       </form>
-
-      <hr>
-
-      <p><b>All Reviews</b></p>
-      <div class="row">
-        <%for(review of listing.reviews) { %>
-          <div class="card col-5 ms-3 mb-3">
-            <div class="card-body">
-            <h5><div class="card title">jane doe</div></h5>
-            <p class="card-text"><%= review.comment %></p>
-            <p class="card-text"><%= review.rating %>⭐</p>
-            </div>
-            <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="post">
-              <button class="btn btn-sm btn-dark drk mb-3 mt-3">Delete</button>
-            </form>
-          </div>
-          <% } %>
-          </div>
     </div>
-</div>
+  </section>
+
+  <aside class="sidebar-panel">
+    <div class="story-panel compact-panel">
+      <p class="section-label">Listing Summary</p>
+      <h2 class="section-title">Quick Facts</h2>
+      <p class="sidebar-copy">Destination: <strong><%= destination %></strong></p>
+      <p class="sidebar-copy">Location: <strong><%= location %></strong></p>
+      <p class="sidebar-copy">Country: <strong><%= country %></strong></p>
+      <p class="sidebar-copy">Rate: <strong>₹<%= listing.price.toLocaleString() %>/night</strong></p>
+    </div>
+
+    <div class="story-panel compact-panel">
+      <p class="section-label">Reader Response</p>
+      <h2 class="section-title">Leave a Review</h2>
+      <form action="/listings/<%= listing.id %>/reviews" method="post" novalidate class="needs-validation">
+        <div class="mb-3">
+          <label for="rating" class="form-label">Rating</label>
+          <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+        </div>
+        <div class="mb-3">
+          <label for="comment" class="form-label">Comments</label>
+          <textarea name="review[comment]" id="comment" rows="5" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please add a short review.</div>
+        </div>
+
+        <button class="site-btn w-100">Submit Review</button>
+      </form>
+    </div>
+  </aside>
+</article>
+
+<section class="story-panel reviews-panel">
+  <div class="section-heading">
+    <div>
+      <p class="section-label">Community Reviews</p>
+      <h2 class="section-title">What readers are saying</h2>
+    </div>
+  </div>
+
+  <div class="review-grid">
+    <% for(review of listing.reviews) { %>
+      <article class="review-card">
+        <p class="review-author">Guest Reader</p>
+        <p class="review-comment"><%= review.comment %></p>
+        <p class="review-rating"><%= review.rating %> / 5</p>
+        <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="post">
+          <button class="text-button">Delete review</button>
+        </form>
+      </article>
+    <% } %>
+  </div>
+</section>
 

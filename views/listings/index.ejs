@@ -1,49 +1,93 @@
 <% layout("/layouts/boilerplate") %>
-<body>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("hero-home");
+  });
+</script>
 
+<section class="video-hero image-hero">
+  <div class="video-hero-overlay"></div>
 
-  <div class="hero-container">
- <video autoplay muted loop playsinline class="hero-video">
-  <source src="https://assets.mixkit.co/videos/5008/5008-720.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
-  
-  <div class="hero-overlay"></div>
+  <div class="video-hero-content">
+    <p class="hero-kicker">Discover Your Next</p>
+    <h1 class="hero-title hero-title-display">Adventure</h1>
+    <p class="hero-text hero-text-centered">Experience breathtaking destinations and filter the best stays for your next journey.</p>
 
-  <div class="hero-content text-center text-white">
-    <h1 class="display-3 fw-bold">Explore Your Journey</h1>
-    <p class="lead mb-4">Experience the world like never before.</p>
-    <!-- <a href="#find-your-stay" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg">
-        Explore Now
-    </a> -->
-  </div>
-</div>
-   
-    <h3 class="mt-4">Find your stay</h3>
-    <!-- <form action="/listings/new" method ="Get">
-        <button>Create New Listing</button>
-    </form> -->
- <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 g-4 mt-2">
-  <% for (let listing of allListings) { %>
-    <div class="col">
-      <div class="destination-card">
-        <img src="<%= listing.image %>" alt="listing_image" class="destination-img">
-        <div class="destination-overlay">
-          <h5 class="destination-title"><%= listing.title %>,</h5>
-          <p class="destination-subtitle">₹<%= listing.price.toLocaleString() %>/night</p>
-          <a href="/listings/<%= listing._id %>" class="destination-btn">
-            <span>Explore</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" 
-              viewBox="0 0 16 16">
-              <path d="M15.854 0.146a.5.5 0 0 1 0 .708L5.707 11h4.586a.5.5 0 0 1 0 1H4.5A.5.5 0 0 1 4 11.5V5.707a.5.5 0 0 1 1 0v4.586L15.146.146a.5.5 0 0 1 .708 0z"/>
-            </svg>
-          </a>
-        </div>
+    <form class="hero-filter-bar" id="listing-filter-form">
+      <div class="filter-field">
+        <label for="searchTerm">Destination</label>
+        <input id="searchTerm" name="searchTerm" type="text" placeholder="Yogyakarta, Indonesia">
       </div>
-    </div>
-  <% } %>
-</div>
+      <div class="filter-field">
+        <label for="countryFilter">Country</label>
+        <select id="countryFilter" name="countryFilter">
+          <option value="">All Countries</option>
+          <% const countries = [...new Set(allListings.map((listing) => listing.country))].sort(); %>
+          <% for (let country of countries) { %>
+            <option value="<%= country %>"><%= country %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="priceFilter">Max Price</label>
+        <input id="priceFilter" name="priceFilter" type="number" min="0" placeholder="$2,000">
+      </div>
+      <div class="filter-actions">
+        <button type="submit" class="site-btn hero-search-btn">Search</button>
+      </div>
+    </form>
+  </div>
+</section>
 
-   </div>
-   
-</body>
+<section class="editorial-hero editorial-hero-secondary">
+  <div class="issue-panel issue-panel-wide">
+    <p class="issue-label">Current Cover Story</p>
+    <h2>South Asian-inspired journeys, told like feature articles.</h2>
+    <p>From Jaipur villas to coastal retreats, each listing now reads more like a cover feature than a booking card.</p>
+  </div>
+  <aside class="issue-panel">
+    <p class="issue-label">Submit A Stay</p>
+    <h2>Have a destination worth featuring?</h2>
+    <p>Add your property and present it like a highlighted travel editorial instead of a plain listing.</p>
+    <a href="/listings/new" class="site-btn issue-cta">Submit Listing</a>
+  </aside>
+</section>
+
+<section class="story-panel" id="find-your-stay">
+  <div class="section-heading">
+    <div>
+      <p class="section-label">Find Your Stay</p>
+      <h2 class="section-title">Editorial picks from the latest collection</h2>
+    </div>
+    <p class="section-meta"><span id="listing-results-count"><%= allListings.length %></span> destinations in this issue</p>
+  </div>
+
+  <div class="listing-grid" id="listing-grid">
+    <% for (let listing of allListings) { %>
+      <% const destination = listing.destination || listing.location || listing.country || "Featured Stay"; %>
+      <% const title = listing.title || "Untitled Listing"; %>
+      <% const location = listing.location || "Unknown Location"; %>
+      <% const country = listing.country || "Unknown Country"; %>
+      <article
+        class="editorial-card listing-item"
+        data-title="<%= title.toLowerCase() %>"
+        data-destination="<%= destination.toLowerCase() %>"
+        data-location="<%= location.toLowerCase() %>"
+        data-country="<%= country.toLowerCase() %>"
+        data-price="<%= listing.price %>"
+      >
+        <a href="/listings/<%= listing._id %>" class="editorial-card-media">
+          <img src="<%= listing.image %>" alt="listing_image" class="editorial-image">
+        </a>
+        <div class="editorial-card-body">
+          <p class="card-kicker"><%= destination %> • <%= country %></p>
+          <h3 class="editorial-card-title">
+            <a href="/listings/<%= listing._id %>"><%= title %></a>
+          </h3>
+          <p class="editorial-card-text"><%= location %> • ₹<%= listing.price.toLocaleString() %>/night</p>
+          <a href="/listings/<%= listing._id %>" class="read-more-link">Read feature</a>
+        </div>
+      </article>
+    <% } %>
+  </div>
+</section>

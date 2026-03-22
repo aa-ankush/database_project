@@ -1,28 +1,26 @@
 <% layout("/layouts/boilerplate") %>
-<body>
+<section class="story-panel auth-panel narrow-panel">
+  <p class="section-label">New Contributor</p>
+  <h1 class="section-title">Create Your Account</h1>
+  <p class="section-meta">Join the editorial-style listing board and start publishing destination features of your own.</p>
 
-    
-    <div class="row">
-        <h2 class="offset-3">Welcome to Traviso</h2>
-      <div class="col-6 offset-3">
-        <form action="/signup" method="post" class="needs-validation" novalidate>
-         <div class="mb-3">
-         <label for="username" class="form-label">username</label>
-         <input type="text" name="username" class="form-control" id="username" required >
-         <div class="valid-feedback"> looks good!</div>
-        </div>
+  <form action="/signup" method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" id="username" required>
+      <div class="valid-feedback">Looks good.</div>
+    </div>
 
-          <div class="mb-3">
-         <label for="email" class="form-label">email</label>
-         <input type="email" name="email" class="form-control" id="email" required >
-        </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" id="email" required>
+    </div>
 
-          <div class="mb-3">
-         <label for="password" class="form-label">password</label>
-         <input type="password" name="password" class="form-control" id="password" required >
-        </div>
-           <button class="btn btn-success">SignUp</button>
-        </form>
-          </div>
-            </div>
-        
+    <div class="mb-4">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" name="password" class="form-control" id="password" required>
+    </div>
+
+    <button class="site-btn">Sign Up</button>
+  </form>
+</section>

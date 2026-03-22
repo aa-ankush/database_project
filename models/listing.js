@@ -7,6 +7,10 @@ const listingSchema = new Schema({
         type:String,
         required: true,
     },
+    destination:{
+        type:String,
+        required: true,
+    },
     description:String,
     image:{
       type:String,

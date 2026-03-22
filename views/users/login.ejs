@@ -1,24 +1,20 @@
 <% layout("/layouts/boilerplate") %>
-<body>
+<section class="story-panel auth-panel narrow-panel">
+  <p class="section-label">Member Access</p>
+  <h1 class="section-title">Login to Traviso</h1>
+  <p class="section-meta">Sign in to manage listings, edit feature pages, and participate in the community review section.</p>
 
-    
-    <div class="row">
-        <h2 class="offset-3">Login to Traviso</h2>
-      <div class="col-6 offset-3">
-        <form action="/login" method="post" class="needs-validation" novalidate>
-         <div class="mb-3">
-         <label for="username" class="form-label">username</label>
-         <input type="text" name="username" class="form-control" id="username" required >
-        </div>
+  <form action="/login" method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" id="username" required>
+    </div>
 
-       
+    <div class="mb-4">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" name="password" class="form-control" id="password" required>
+    </div>
 
-          <div class="mb-3">
-         <label for="password" class="form-label">password</label>
-         <input type="password" name="password" class="form-control" id="password" required >
-        </div>
-           <button class="btn btn-success">Login</button>
-        </form>
-          </div>
-            </div>
-        
+    <button class="site-btn">Login</button>
+  </form>
+</section>
