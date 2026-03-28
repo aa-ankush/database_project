@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate") %>
+
+<section class="blog-hero story-panel">
+  <p class="section-label">Travel Blogs</p>
+  <h1 class="section-title blog-title">Explore curated travel guides, planning notes, and destination stories.</h1>
+  <p class="blog-subtitle">
+    A blog page inspired by the Desh Videsh Travels reference: clean search, trending reads, editorial cards, and destination collections.
+  </p>
+
+  <form class="blog-search-bar" id="blog-search-form">
+    <label class="visually-hidden" for="blogSearch">Search blogs</label>
+    <input id="blogSearch" type="search" placeholder="Search blogs by title, summary, or category">
+    <button type="submit" class="site-btn">Search</button>
+  </form>
+</section>
+
+<section class="story-panel blog-trending">
+  <div class="section-heading">
+    <div>
+      <p class="section-label">Trending Blogs</p>
+      <h2 class="section-title">Popular reads from the current issue</h2>
+    </div>
+    <p class="section-meta"><span id="blog-results-count"><%= allBlogs.length %></span> stories in the archive</p>
+  </div>
+
+  <div class="blog-trending-grid">
+    <% for (let blog of trendingBlogs) { %>
+      <article class="blog-feature-card">
+        <p class="card-kicker"><%= blog.date %> • <%= blog.category %></p>
+        <h3><%= blog.title %></h3>
+        <p><%= blog.summary %></p>
+        <a href="#blog-archive" class="read-more-link">Read feature</a>
+      </article>
+    <% } %>
+  </div>
+</section>
+
+<section class="story-panel" id="blog-archive">
+  <div class="section-heading">
+    <div>
+      <p class="section-label">Explore Our Blogs</p>
+      <h2 class="section-title">All guides, stories, and planning notes</h2>
+    </div>
+    <p class="section-meta">Sorted like a magazine archive with strong summaries and clear categories.</p>
+  </div>
+
+  <div class="blog-grid" id="blog-grid">
+    <% for (let blog of allBlogs) { %>
+      <article
+        class="blog-card"
+        data-title="<%= blog.title.toLowerCase() %>"
+        data-summary="<%= blog.summary.toLowerCase() %>"
+        data-category="<%= blog.category.toLowerCase() %>"
+      >
+        <p class="card-kicker"><%= blog.date %> • <%= blog.category %></p>
+        <h3><%= blog.title %></h3>
+        <p><%= blog.summary %></p>
+        <a href="#blog-archive" class="read-more-link">Read More</a>
+      </article>
+    <% } %>
+  </div>
+</section>
+
+<section class="blog-collections">
+  <div class="story-panel">
+    <div class="section-heading">
+      <div>
+        <p class="section-label">Domestic Trips</p>
+        <h2 class="section-title">Shortlisted local escapes</h2>
+      </div>
+    </div>
+
+    <div class="blog-chip-grid">
+      <% for (let trip of tripCollections.domestic) { %>
+        <a href="/listings#find-your-stay" class="blog-chip"><%= trip %></a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="story-panel">
+    <div class="section-heading">
+      <div>
+        <p class="section-label">International Trips</p>
+        <h2 class="section-title">Global routes worth planning around</h2>
+      </div>
+    </div>
+
+    <div class="blog-chip-grid">
+      <% for (let trip of tripCollections.international) { %>
+        <a href="/listings#find-your-stay" class="blog-chip"><%= trip %></a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="story-panel about-cta">
+  <p class="section-label">Next Journey</p>
+  <h2 class="section-title">Memories are waiting. Let’s map the next one.</h2>
+  <p class="about-lead">
+    Browse destinations, compare countries, and move from inspiration to your next stay without losing the editorial feel.
+  </p>
+  <div class="about-hero-actions">
+    <a href="/listings#find-your-stay" class="site-btn">Explore Trips</a>
+    <a href="/about" class="site-btn site-btn-secondary">About Traviso</a>
+  </div>
+</section>

@@ -32,25 +32,33 @@
       <div class="collapse navbar-collapse" id="navBar">
         <ul class="navbar-nav nav-links">
           <li class="nav-item">
-            <a class="nav-link" href="/listings">Destinations</a>
+            <a class="nav-link" href="/listings#find-your-stay">Destinations</a>
+          </li>
+          <li class="nav-item nav-item-dropdown">
+            <a class="nav-link tours-link" href="/listings">Tours</a>
+            <% if (navCountries && navCountries.length) { %>
+              <div class="tours-dropdown-menu">
+                <% for (let country of navCountries) { %>
+                  <a class="tours-dropdown-item" href="/listings?country=<%= encodeURIComponent(country) %>#find-your-stay"><%= country %></a>
+                <% } %>
+              </div>
+            <% } %>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/listings">Tours</a>
+            <a class="nav-link" href="/about">About</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/listings/new">About</a>
+            <a class="nav-link" href="/blog">Blog</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="/listings">Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/listings">Contact</a>
+            <a class="nav-link" href="/contact">Contact</a>
           </li>
         </ul>
 
         <div class="navbar-nav ms-auto nav-actions">
           <% if(!currUser) { %>
-          <a class="nav-link nav-button nav-button-ghost" href="/login">Sign In</a>
+          <a class="nav-link nav-button nav-button-solid" href="/signup">Sign Up</a>
+          <a class="nav-link nav-button nav-button-ghost" href="/login">Login</a>
           <% } %>
           <% if(currUser) { %>
           <a class="nav-link nav-button nav-button-ghost" href="/logout">Log Out</a>

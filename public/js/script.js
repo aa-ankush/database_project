@@ -24,6 +24,12 @@
     const searchInput = filterForm.querySelector('#searchTerm')
     const countryInput = filterForm.querySelector('#countryFilter')
     const priceInput = filterForm.querySelector('#priceFilter')
+    const urlParams = new URLSearchParams(window.location.search)
+    const countryFromUrl = urlParams.get('country')
+
+    if (countryInput && countryFromUrl) {
+      countryInput.value = countryFromUrl
+    }
 
     const applyFilters = () => {
       const searchValue = searchInput.value.trim().toLowerCase()
@@ -73,5 +79,48 @@
     })
 
     applyFilters()
+  }
+
+  const blogSearchForm = document.querySelector('#blog-search-form')
+  const blogSearchInput = document.querySelector('#blogSearch')
+  const blogCards = document.querySelectorAll('.blog-card')
+  const blogResultsCount = document.querySelector('#blog-results-count')
+
+  if (blogSearchForm && blogSearchInput && blogCards.length) {
+    const applyBlogSearch = () => {
+      const searchValue = blogSearchInput.value.trim().toLowerCase()
+      let visibleCount = 0
+
+      blogCards.forEach(card => {
+        const title = card.dataset.title || ''
+        const summary = card.dataset.summary || ''
+        const category = card.dataset.category || ''
+
+        const isVisible =
+          !searchValue ||
+          title.includes(searchValue) ||
+          summary.includes(searchValue) ||
+          category.includes(searchValue)
+
+        card.style.display = isVisible ? '' : 'none'
+        if (isVisible) visibleCount += 1
+      })
+
+      if (blogResultsCount) {
+        blogResultsCount.textContent = visibleCount
+      }
+    }
+
+    blogSearchForm.addEventListener('submit', event => {
+      event.preventDefault()
+      applyBlogSearch()
+      const archiveSection = document.querySelector('#blog-archive')
+      if (archiveSection) {
+        archiveSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    })
+
+    blogSearchInput.addEventListener('input', applyBlogSearch)
+    applyBlogSearch()
   }
 })()

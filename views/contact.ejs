@@ -1,0 +1,141 @@
+<% layout("/layouts/boilerplate") %>
+
+<section class="contact-hero">
+  <div class="contact-hero-grid">
+    <div class="contact-hero-copy">
+      <p class="section-label">Get In Touch</p>
+      <h1 class="contact-title">Let’s shape your next trip with clarity, warmth, and the right plan.</h1>
+      <p class="contact-lead"><%= contactDetails.intro %></p>
+
+      <div class="contact-quick-grid">
+        <article class="contact-quick-card">
+          <span class="contact-quick-label">Call Us</span>
+          <a href="tel:+919266238287"><%= contactDetails.phone %></a>
+        </article>
+        <article class="contact-quick-card">
+          <span class="contact-quick-label">Email</span>
+          <a href="mailto:<%= contactDetails.emails[0] %>"><%= contactDetails.emails[0] %></a>
+        </article>
+        <article class="contact-quick-card">
+          <span class="contact-quick-label">Business Hours</span>
+          <p><%= contactDetails.hours %></p>
+        </article>
+      </div>
+    </div>
+
+    <aside class="contact-side-panel">
+      <p class="issue-label">Inspired By The Reference Page</p>
+      <h2>Questions, callbacks, and trip ideas all belong here.</h2>
+      <p>
+        This page follows the structure of the Desh Videsh contact experience while staying consistent with Traviso's
+        editorial design system.
+      </p>
+      <ul class="about-bullet-list">
+        <li>Travel inquiry form with trip-interest options</li>
+        <li>Direct office, email, and phone details</li>
+        <li>Clear support copy for faster outreach</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="contact-layout">
+  <article class="story-panel contact-form-panel">
+    <div class="section-heading contact-heading">
+      <div>
+        <p class="section-label">Send A Request</p>
+        <h2 class="section-title">Tell us what you’re planning</h2>
+      </div>
+      <p class="section-meta">Share your basics and our travel team can follow up with the right next steps.</p>
+    </div>
+
+    <form class="contact-form-grid">
+      <div class="contact-field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" class="form-control" type="text" placeholder="Your full name">
+      </div>
+
+      <div class="contact-field">
+        <label for="emailAddress">Email Address</label>
+        <input id="emailAddress" class="form-control" type="email" placeholder="name@example.com">
+      </div>
+
+      <div class="contact-field">
+        <label for="contactNumber">Contact Number</label>
+        <input id="contactNumber" class="form-control" type="tel" placeholder="+91 98765 43210">
+      </div>
+
+      <div class="contact-field">
+        <label for="interest">What are you interested in?</label>
+        <select id="interest" class="form-control">
+          <option selected disabled>Select an option</option>
+          <% for (let topic of contactTopics) { %>
+            <option value="<%= topic %>"><%= topic %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="contact-field">
+        <label for="callback">Are you expecting a callback?</label>
+        <select id="callback" class="form-control">
+          <option selected disabled>Choose one</option>
+          <option value="yes">Yes, please call me back</option>
+          <option value="no">No, email is fine</option>
+        </select>
+      </div>
+
+      <div class="contact-field contact-field-full">
+        <label for="message">Trip Details</label>
+        <textarea id="message" class="form-control contact-textarea" rows="5" placeholder="Tell us where you want to go, your dates, group size, or any travel questions."></textarea>
+      </div>
+
+      <div class="contact-submit-row">
+        <button type="submit" class="site-btn">Submit Request</button>
+        <p class="contact-privacy-note">By submitting this form, you confirm you have read and understood our privacy policy.</p>
+      </div>
+    </form>
+  </article>
+
+  <aside class="contact-info-stack">
+    <article class="story-panel contact-info-card">
+      <p class="section-label">Visit Or Write</p>
+      <h3>Contact information</h3>
+      <div class="contact-info-block">
+        <strong><%= contactDetails.officeLabel %></strong>
+        <% for (let line of contactDetails.officeAddress) { %>
+          <p><%= line %></p>
+        <% } %>
+      </div>
+      <div class="contact-info-block">
+        <strong><%= contactDetails.registeredLabel %></strong>
+        <% for (let line of contactDetails.registeredAddress) { %>
+          <p><%= line %></p>
+        <% } %>
+      </div>
+    </article>
+
+    <article class="story-panel contact-info-card">
+      <p class="section-label">Reach Us Fast</p>
+      <h3>Direct channels</h3>
+      <div class="contact-link-list">
+        <a href="mailto:<%= contactDetails.emails[0] %>"><i class="fa-solid fa-envelope"></i><span><%= contactDetails.emails[0] %></span></a>
+        <a href="mailto:<%= contactDetails.emails[1] %>"><i class="fa-solid fa-envelope-open-text"></i><span><%= contactDetails.emails[1] %></span></a>
+        <a href="tel:+919266238287"><i class="fa-solid fa-phone"></i><span><%= contactDetails.phone %></span></a>
+        <a href="https://maps.app.goo.gl/" target="_blank" rel="noreferrer"><i class="fa-solid fa-location-dot"></i><span>Open corporate office map</span></a>
+      </div>
+    </article>
+  </aside>
+</section>
+
+<section class="story-panel contact-cta">
+  <p class="section-label">Memories Are Waiting</p>
+  <h2 class="section-title">Let’s make them together.</h2>
+  <p class="contact-cta-copy">
+    Explore destinations, shortlist the stays that match your mood, and use this page when you want a more guided,
+    human conversation.
+  </p>
+  <div class="about-hero-actions">
+    <a href="/listings#find-your-stay" class="site-btn">Browse Destinations</a>
+    <a href="/about" class="site-btn site-btn-secondary">Learn About Traviso</a>
+  </div>
+</section>

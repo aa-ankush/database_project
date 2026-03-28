@@ -19,8 +19,19 @@ const validateListing = (req,res,next) => {
 
 // index Route
 router.get("/", wrapAsync(async (req, res) => {
-  const allListings = await Listing.find({});
-  res.render("listings/index.ejs", { allListings });
+  const activeCountryFilter = req.query.country?.trim() || "";
+  const filter = activeCountryFilter ? { country: activeCountryFilter } : {};
+
+  const [allListings, availableCountries] = await Promise.all([
+    Listing.find(filter),
+    Listing.distinct("country"),
+  ]);
+
+  res.render("listings/index.ejs", {
+    allListings,
+    availableCountries: availableCountries.filter(Boolean).sort(),
+    activeCountryFilter,
+  });
 }));
 
 //New Route

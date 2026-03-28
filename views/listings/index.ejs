@@ -22,9 +22,8 @@
         <label for="countryFilter">Country</label>
         <select id="countryFilter" name="countryFilter">
           <option value="">All Countries</option>
-          <% const countries = [...new Set(allListings.map((listing) => listing.country))].sort(); %>
-          <% for (let country of countries) { %>
-            <option value="<%= country %>"><%= country %></option>
+          <% for (let country of availableCountries || []) { %>
+            <option value="<%= country %>" <%= activeCountryFilter === country ? "selected" : "" %>><%= country %></option>
           <% } %>
         </select>
       </div>
@@ -57,7 +56,7 @@
   <div class="section-heading">
     <div>
       <p class="section-label">Find Your Stay</p>
-      <h2 class="section-title">Editorial picks from the latest collection</h2>
+      <h2 class="section-title"><%= activeCountryFilter ? `${activeCountryFilter} tours` : "Editorial picks from the latest collection" %></h2>
     </div>
     <p class="section-meta"><span id="listing-results-count"><%= allListings.length %></span> destinations in this issue</p>
   </div>
@@ -90,4 +89,7 @@
       </article>
     <% } %>
   </div>
+  <% if (!allListings.length) { %>
+    <p class="section-meta empty-listing-copy">No listings found for this country yet.</p>
+  <% } %>
 </section>
